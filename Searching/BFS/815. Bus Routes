@@ -1,0 +1,49 @@
+from collections import deque, defaultdict
+
+class Solution:
+    def numBusesToDestination(self, routes, source, target):
+
+        if source == target:
+            return 0
+
+        stop_to_routes = defaultdict(list)
+
+        # Build graph
+        for i, route in enumerate(routes):
+            for stop in route:
+                stop_to_routes[stop].append(i)
+
+        queue = deque()
+        visited_routes = set()
+        visited_stops = set()
+
+        # Initial routes
+        for route_idx in stop_to_routes[source]:
+            queue.append(route_idx)
+            visited_routes.add(route_idx)
+
+        buses = 0
+
+        while queue:
+            buses += 1
+
+            for _ in range(len(queue)):
+                route_idx = queue.popleft()
+
+                for stop in routes[route_idx]:
+
+                    if stop == target:
+                        return buses
+
+                    if stop in visited_stops:
+                        continue
+
+                    visited_stops.add(stop)
+
+                    for next_route in stop_to_routes[stop]:
+
+                        if next_route not in visited_routes:
+                            visited_routes.add(next_route)
+                            queue.append(next_route)
+
+        return -1
