@@ -1,0 +1,71 @@
+
+from collections import deque
+
+class Solution:
+    def shortestPathAllKeys(self, grid: list[str]) -> int:
+
+        m, n = len(grid), len(grid[0])
+
+        start = None
+        total_keys = 0
+
+        # Find starting position and count keys
+        for r in range(m):
+            for c in range(n):
+                if grid[r][c] == '@':
+                    start = (r, c)
+
+                elif grid[r][c].islower():
+                    total_keys += 1
+
+        target_mask = (1 << total_keys) - 1
+
+        # BFS: (row, col, mask)
+        queue = deque([(start[0], start[1], 0, 0)])
+        visited = {(start[0], start[1], 0)}
+
+        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+        while queue:
+
+            r, c, mask, steps = queue.popleft()
+
+            # All keys collected
+            if mask == target_mask:
+                return steps
+
+            for dr, dc in directions:
+
+                nr, nc = r + dr, c + dc
+
+                # Boundary check
+                if not (0 <= nr < m and 0 <= nc < n):
+                    continue
+
+                cell = grid[nr][nc]
+
+                # Wall
+                if cell == '#':
+                    continue
+
+                new_mask = mask
+
+                # Lock check
+                if cell.isupper() and cell != '@':
+                    key_bit = 1 << (ord(cell.lower()) - ord('a'))
+
+                    if not (mask & key_bit):
+                        continue
+
+                # Collect key
+                if cell.islower():
+                    key_bit = 1 << (ord(cell) - ord('a'))
+                    new_mask |= key_bit
+
+                state = (nr, nc, new_mask)
+
+                if state not in visited:
+                    visited.add(state)
+                    queue.append((nr, nc, new_mask, steps + 1))
+
+        return -1
