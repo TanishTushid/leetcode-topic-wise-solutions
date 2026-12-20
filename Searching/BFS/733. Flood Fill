@@ -1,0 +1,42 @@
+from collections import deque
+
+class Solution:
+    def floodFill(self, image: list[list[int]], sr: int, sc: int, color: int) -> list[list[int]]:
+
+        row = len(image)
+        col = len(image[0])
+
+        original_color = image[sr][sc]
+
+        if original_color == color:
+            return image
+
+        queue = deque([(sr, sc)])
+        visited = {(sr, sc)}
+
+        direction = (
+            (0, 1),
+            (0, -1),
+            (1, 0),
+            (-1, 0)
+        )
+
+        while queue:
+            r, c = queue.popleft()
+
+            image[r][c] = color
+
+            for dr, dc in direction:
+                nr = r + dr
+                nc = c + dc
+
+                if (
+                    0 <= nr < row and
+                    0 <= nc < col and
+                    (nr, nc) not in visited and
+                    image[nr][nc] == original_color
+                ):
+                    visited.add((nr, nc))
+                    queue.append((nr, nc))
+
+        return image
