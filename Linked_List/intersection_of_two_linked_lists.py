@@ -1,13 +1,17 @@
-# LeetCode 160: Intersection of Two Linked Lists
-# Time: O(m + n) | Space: O(1)
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, x):
+#         self.val = x
+#         self.next = None
+
 
 class Solution:
-    def getIntersectionNode(self, headA, headB):
+    def getIntersectionNode(self, headA: ListNode, headB: ListNode) -> ListNode | None:
         pA = headA
         pB = headB
 
         while pA != pB:
-            pA = headB if pA is None else pA.next
-            pB = headA if pB is None else pB.next
+            pA = pA.next if pA else headB
+            pB = pB.next if pB else headA
 
         return pA
