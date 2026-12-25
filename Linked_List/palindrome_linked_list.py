@@ -7,7 +7,7 @@
 
 class Solution:
     def isPalindrome(self, head):
-        # Step 1: Find the middle of the linked list.
+        # Step 1: Find the middle.
         slow = head
         fast = head
 
@@ -25,7 +25,7 @@ class Solution:
             prev = curr
             curr = next_node
 
-        # Step 3: Compare the first and reversed second halves.
+        # Step 3: Compare both halves.
         left = head
         right = prev
 
