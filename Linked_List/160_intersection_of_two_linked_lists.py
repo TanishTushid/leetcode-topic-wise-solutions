@@ -1,19 +1,14 @@
+# LeetCode 160: Intersection of Two Linked Lists
+# Time Complexity: O(m + n)
+# Space Complexity: O(1)
+
 class Solution:
     def getIntersectionNode(self, headA, headB):
-
         pA = headA
         pB = headB
 
         while pA != pB:
-
-            if pA is None:
-                pA = headB
-            else:
-                pA = pA.next
-
-            if pB is None:
-                pB = headA
-            else:
-                pB = pB.next
+            pA = headB if pA is None else pA.next
+            pB = headA if pB is None else pB.next
 
         return pA
